@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="sq">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | Sistemi i Avancuar i Kontabilitetit</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <a href="index.html" class="logo">
+            <div class="logo-icon">
+              <i class="fas fa-chart-line"></i>
+            </div>
+            <div class="logo-text">
+              <span>FinancPro</span>
+              <span>SISTEM KONTABEL</span>
+            </div>
+          </a>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="index.html" class="nav-item active">
+            <i class="fas fa-tachometer-alt nav-icon"></i>
+            <span class="nav-text">Dashboard</span>
+          </a>
+          <a href="regjistrimi.html" class="nav-item">
+            <i class="fas fa-file-invoice-dollar nav-icon"></i>
+            <span class="nav-text">Regjistro Faturë</span>
+            <span class="nav-badge" id="pendingCount">0</span>
+          </a>
+          <a href="faturat.html" class="nav-item">
+            <i class="fas fa-list-alt nav-icon"></i>
+            <span class="nav-text">Të Gjitha Faturat</span>
+            <span class="nav-badge" id="totalCount">0</span>
+          </a>
+          <a href="#analiza" class="nav-item">
+            <i class="fas fa-chart-pie nav-icon"></i>
+            <span class="nav-text">Analiza</span>
+          </a>
+          <a href="#raportet" class="nav-item">
+            <i class="fas fa-file-alt nav-icon"></i>
+            <span class="nav-text">Raportet</span>
+          </a>
+          <a href="#klientet" class="nav-item">
+            <i class="fas fa-users nav-icon"></i>
+            <span class="nav-text">Klientët</span>
+          </a>
+          <a href="#settings" class="nav-item">
+            <i class="fas fa-cog nav-icon"></i>
+            <span class="nav-text">Cilësimet</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <p>© 2023 FinancPro<br />Version 2.0</p>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Header -->
+        <header class="header">
+          <div class="header-left">
+            <button class="menu-toggle" id="menuToggle">
+              <i class="fas fa-bars"></i>
+            </button>
+            <h1>Dashboard</h1>
+          </div>
+
+          <div class="header-right">
+            <div class="search-container">
+              <i class="fas fa-search search-icon"></i>
+              <input type="text" class="search-input" placeholder="Kërko..." />
+            </div>
+
+            <div class="notification">
+              <button class="notification-btn">
+                <i class="fas fa-bell"></i>
+              </button>
+              <span class="notification-badge">3</span>
+            </div>
+
+            <div class="user-menu" id="userMenu">
+              <div class="user-avatar">AP</div>
+              <div class="user-info">
+                <span class="user-name">Admin Personi</span>
+                <span class="user-role">Administrator</span>
+              </div>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+          </div>
+        </header>
+
+        <!-- Page Content -->
+        <div class="page-content">
+          <!-- Page Header -->
+          <div class="page-header">
+            <h1 class="page-title">Mirë se vini në FinancPro</h1>
+            <p class="page-subtitle">
+              Monitoroni aktivitetin dhe performancën financiare në kohë reale
+            </p>
+          </div>
+
+          <!-- Alert Container -->
+          <div id="alertContainer" class="toast-container"></div>
+
+          <!-- Stats Grid -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon primary">
+                <i class="fas fa-money-bill-wave"></i>
+              </div>
+              <div class="stat-info">
+                <div class="stat-value" id="totalIncome">0.00€</div>
+                <div class="stat-label">Totali i Ardhurave</div>
+                <div class="stat-change positive">
+                  <i class="fas fa-arrow-up"></i>
+                  <span>12.5% nga muaji i kaluar</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon success">
+                <i class="fas fa-file-invoice"></i>
+              </div>
+              <div class="stat-info">
+                <div class="stat-value" id="totalInvoices">0</div>
+                <div class="stat-label">Totali i Faturave</div>
+                <div class="stat-change positive">
+                  <i class="fas fa-arrow-up"></i>
+                  <span>8.2% nga muaji i kaluar</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon warning">
+                <i class="fas fa-clock"></i>
+              </div>
+              <div class="stat-info">
+                <div class="stat-value" id="pendingInvoices">0</div>
+                <div class="stat-label">Fatura në Pritje</div>
+                <div class="stat-change negative">
+                  <i class="fas fa-arrow-down"></i>
+                  <span>3.1% nga muaji i kaluar</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon danger">
+                <i class="fas fa-exclamation-triangle"></i>
+              </div>
+              <div class="stat-info">
+                <div class="stat-value" id="overdueInvoices">0</div>
+                <div class="stat-label">Fatura të Vonuara</div>
+                <div class="stat-change positive">
+                  <i class="fas fa-arrow-down"></i>
+                  <span>5.7% nga muaji i kaluar</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Charts Grid -->
+          <div class="charts-grid">
+            <div class="advanced-card">
+              <div class="card-header">
+                <h2 class="card-title">
+                  <i class="fas fa-chart-line"></i>
+                  Ardhurat Vjetore
+                </h2>
+                <div class="card-actions">
+                  <select
+                    class="form-control-advanced"
+                    style="width: auto; padding: 0.5rem"
+                  >
+                    <option>2023</option>
+                    <option>2022</option>
+                    <option>2021</option>
+                  </select>
+                </div>
+              </div>
+              <div class="card-body">
+                <canvas id="yearlyChart" height="300"></canvas>
+              </div>
+            </div>
+
+            <div class="advanced-card">
+              <div class="card-header">
+                <h2 class="card-title">
+                  <i class="fas fa-chart-pie"></i>
+                  Shpërndarja e Statusit
+                </h2>
+              </div>
+              <div class="card-body">
+                <canvas id="statusChart" height="300"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Invoices -->
+          <div class="advanced-card">
+            <div class="card-header">
+              <h2 class="card-title">
+                <i class="fas fa-history"></i>
+                Faturat e Fundit
+              </h2>
+              <div class="card-actions">
+                <a href="regjistrimi.html" class="btn btn-primary">
+                  <i class="fas fa-plus"></i> Faturë e Re
+                </a>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="table-container">
+                <table class="table" id="recentInvoicesTable">
+                  <thead>
+                    <tr>
+                      <th>ID Fature</th>
+                      <th>Klienti</th>
+                      <th>Data</th>
+                      <th>Shuma</th>
+                      <th>Statusi</th>
+                      <th>Veprimet</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recentInvoicesBody">
+                    <!-- Të dhënat do të ngarkohen me JavaScript -->
+                  </tbody>
+                </table>
+              </div>
+              <div
+                id="noInvoicesMessage"
+                style="display: none; text-align: center; padding: 3rem"
+              >
+                <i
+                  class="fas fa-file-invoice-dollar"
+                  style="
+                    font-size: 3rem;
+                    color: var(--gray-400);
+                    margin-bottom: 1rem;
+                  "
+                ></i>
+                <h3 style="color: var(--gray-600); margin-bottom: 0.5rem">
+                  Nuk ka faturat
+                </h3>
+                <p style="color: var(--gray-500); margin-bottom: 1.5rem">
+                  Shtoni faturën tuaj të parë për të filluar
+                </p>
+                <a href="regjistrimi.html" class="btn btn-primary">
+                  <i class="fas fa-plus"></i> Shto Faturën e Parë
+                </a>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a href="faturat.html" class="btn">
+                <i class="fas fa-eye"></i> Shiko të Gjitha Faturat
+              </a>
+            </div>
+          </div>
+
+          <!-- Performance Metrics -->
+          <div class="advanced-card">
+            <div class="card-header">
+              <h2 class="card-title">
+                <i class="fas fa-tachometer-alt"></i>
+                Metrikat e Performancës
+              </h2>
+            </div>
+            <div class="card-body">
+              <div
+                style="
+                  display: grid;
+                  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                  gap: 2rem;
+                "
+              >
+                <div>
+                  <div
+                    style="
+                      display: flex;
+                      justify-content: space-between;
+                      margin-bottom: 0.5rem;
+                    "
+                  >
+                    <span>Shkalla e Mbledhjes</span>
+                    <span>92%</span>
+                  </div>
+                  <div class="progress">
+                    <div class="progress-bar" style="width: 92%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div
+                    style="
+                      display: flex;
+                      justify-content: space-between;
+                      margin-bottom: 0.5rem;
+                    "
+                  >
+                    <span>Koha Mesatare e Pagesës</span>
+                    <span>14 ditë</span>
+                  </div>
+                  <div class="progress">
+                    <div class="progress-bar" style="width: 70%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div
+                    style="
+                      display: flex;
+                      justify-content: space-between;
+                      margin-bottom: 0.5rem;
+                    "
+                  >
+                    <span>Klientët Aktivë</span>
+                    <span>85%</span>
+                  </div>
+                  <div class="progress">
+                    <div class="progress-bar" style="width: 85%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- User Dropdown Menu -->
+    <div
+      id="userDropdown"
+      class="advanced-card"
+      style="
+        display: none;
+        position: absolute;
+        top: 80px;
+        right: 20px;
+        width: 250px;
+        z-index: 1000;
+      "
+    >
+      <div style="padding: 1rem">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--gray-200);
+          "
+        >
+          <div class="user-avatar">AP</div>
+          <div>
+            <div style="font-weight: 600">Admin Personi</div>
+            <div style="font-size: 0.875rem; color: var(--gray-600)">
+              admin@financpro.com
+            </div>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 0.5rem">
+          <a
+            href="#profile"
+            style="
+              padding: 0.5rem;
+              border-radius: var(--border-radius);
+              transition: var(--transition);
+              text-decoration: none;
+              color: var(--gray-700);
+            "
+          >
+            <i class="fas fa-user" style="margin-right: 0.5rem"></i> Profili
+          </a>
+          <a
+            href="#settings"
+            style="
+              padding: 0.5rem;
+              border-radius: var(--border-radius);
+              transition: var(--transition);
+              text-decoration: none;
+              color: var(--gray-700);
+            "
+          >
+            <i class="fas fa-cog" style="margin-right: 0.5rem"></i> Cilësimet
+          </a>
+          <div
+            style="height: 1px; background: var(--gray-200); margin: 0.5rem 0"
+          ></div>
+          <button
+            id="logoutBtn"
+            style="
+              padding: 0.5rem;
+              border-radius: var(--border-radius);
+              transition: var(--transition);
+              background: none;
+              border: none;
+              text-align: left;
+              color: var(--danger-color);
+              cursor: pointer;
+            "
+          >
+            <i class="fas fa-sign-out-alt" style="margin-right: 0.5rem"></i> Dil
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="charts.js"></script>
+  </body>
+</html>

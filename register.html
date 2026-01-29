@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register - PremiumShop</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .auth-page {
+        min-height: calc(100vh - 400px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 60px 0;
+      }
+
+      .auth-container {
+        width: 100%;
+        max-width: 500px;
+      }
+
+      .auth-card {
+        background-color: var(--surface-color);
+        border-radius: 20px;
+        padding: 50px 40px;
+        box-shadow: var(--shadow);
+        text-align: center;
+      }
+
+      .auth-logo {
+        margin-bottom: 30px;
+      }
+
+      .auth-logo .logo {
+        justify-content: center;
+      }
+
+      .auth-title {
+        font-size: 2rem;
+        margin-bottom: 10px;
+        color: var(--text-primary);
+      }
+
+      .auth-subtitle {
+        color: var(--text-secondary);
+        margin-bottom: 30px;
+      }
+
+      .auth-form {
+        text-align: left;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+
+      .form-group {
+        margin-bottom: 25px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 500;
+        color: var(--text-primary);
+      }
+
+      .input-with-icon {
+        position: relative;
+      }
+
+      .input-with-icon i {
+        position: absolute;
+        left: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-secondary);
+      }
+
+      .input-with-icon input {
+        width: 100%;
+        padding: 16px 20px 16px 50px;
+        border: 2px solid var(--border-color);
+        border-radius: 10px;
+        background-color: var(--surface-color);
+        color: var(--text-primary);
+        font-size: 1rem;
+        transition: all 0.3s;
+      }
+
+      .input-with-icon input:focus {
+        outline: none;
+        border-color: var(--primary-color);
+      }
+
+      .password-strength {
+        margin-top: 10px;
+      }
+
+      .strength-meter {
+        height: 4px;
+        background-color: var(--border-color);
+        border-radius: 2px;
+        margin-bottom: 5px;
+        overflow: hidden;
+      }
+
+      .strength-fill {
+        height: 100%;
+        width: 0%;
+        transition: width 0.3s, background-color 0.3s;
+      }
+
+      .strength-text {
+        font-size: 0.8rem;
+        color: var(--text-secondary);
+      }
+
+      .terms-agreement {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 30px;
+        font-size: 0.9rem;
+      }
+
+      .terms-agreement input {
+        margin-top: 3px;
+      }
+
+      .terms-agreement a {
+        color: var(--primary-color);
+        text-decoration: none;
+      }
+
+      .btn-register-submit {
+        width: 100%;
+        padding: 18px;
+        background-color: var(--primary-color);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        transition: all 0.3s;
+        margin-bottom: 25px;
+      }
+
+      .btn-register-submit:hover {
+        background-color: #1d4ed8;
+        transform: translateY(-2px);
+      }
+
+      .social-login {
+        margin-bottom: 30px;
+      }
+
+      .social-login p {
+        color: var(--text-secondary);
+        margin-bottom: 20px;
+        position: relative;
+      }
+
+      .social-login p::before,
+      .social-login p::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        width: 40%;
+        height: 1px;
+        background-color: var(--border-color);
+      }
+
+      .social-login p::before {
+        left: 0;
+      }
+
+      .social-login p::after {
+        right: 0;
+      }
+
+      .social-buttons {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+      }
+
+      .social-btn {
+        padding: 15px;
+        border: 2px solid var(--border-color);
+        background-color: var(--surface-color);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-weight: 500;
+      }
+
+      .social-btn.google {
+        color: #ea4335;
+      }
+
+      .social-btn.facebook {
+        color: #1877f2;
+      }
+
+      .social-btn:hover {
+        border-color: var(--primary-color);
+        transform: translateY(-2px);
+      }
+
+      .auth-switch {
+        text-align: center;
+        color: var(--text-secondary);
+      }
+
+      .auth-switch a {
+        color: var(--primary-color);
+        text-decoration: none;
+        font-weight: 600;
+        margin-left: 5px;
+      }
+
+      .error-message {
+        color: #ef4444;
+        font-size: 0.9rem;
+        margin-top: 5px;
+        display: none;
+      }
+
+      .success-message {
+        color: #10b981;
+        font-size: 0.9rem;
+        margin-top: 5px;
+        display: none;
+      }
+
+      @media (max-width: 576px) {
+        .auth-card {
+          padding: 30px 20px;
+        }
+
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+
+        .social-buttons {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body class="light-mode">
+    <header class="header">
+      <div class="container">
+        <nav class="navbar">
+          <div class="logo">
+            <i class="fas fa-tools"></i>
+            <span>Premium<span class="highlight">Shop</span></span>
+          </div>
+
+          <div class="nav-links">
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <a href="products.html"
+              ><i class="fas fa-boxes"></i> All Products</a
+            >
+            <div class="dropdown">
+              <a href="#"
+                ><i class="fas fa-th-large"></i> Categories
+                <i class="fas fa-chevron-down"></i
+              ></a>
+              <div class="dropdown-content">
+                <a href="category.html?cat=tools"
+                  ><i class="fas fa-hammer"></i> Tools</a
+                >
+                <a href="category.html?cat=technology"
+                  ><i class="fas fa-laptop"></i> Technology</a
+                >
+                <a href="category.html?cat=clothing"
+                  ><i class="fas fa-tshirt"></i> Clothing</a
+                >
+                <a href="category.html?cat=shoes"
+                  ><i class="fas fa-shoe-prints"></i> Shoes</a
+                >
+                <a href="category.html?cat=school"
+                  ><i class="fas fa-graduation-cap"></i> School</a
+                >
+                <a href="category.html?cat=home"
+                  ><i class="fas fa-home"></i> Home</a
+                >
+              </div>
+            </div>
+            <a href="cart.html"
+              ><i class="fas fa-shopping-cart"></i> Cart
+              <span class="cart-count">0</span></a
+            >
+          </div>
+
+          <div class="nav-actions">
+            <button class="theme-toggle" title="Toggle Dark Mode">
+              <i class="fas fa-moon"></i>
+            </button>
+            <div class="user-actions">
+              <a href="login.html" class="btn-login"
+                ><i class="fas fa-sign-in-alt"></i> Login</a
+              >
+              <a href="register.html" class="btn-register active"
+                ><i class="fas fa-user-plus"></i> Register</a
+              >
+            </div>
+            <button class="mobile-menu-btn">
+              <i class="fas fa-bars"></i>
+            </button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="auth-page">
+      <div class="container">
+        <div class="auth-container">
+          <div class="auth-card">
+            <div class="auth-logo">
+              <div class="logo">
+                <i class="fas fa-tools"></i>
+                <span>Premium<span class="highlight">Shop</span></span>
+              </div>
+            </div>
+
+            <h1 class="auth-title">Create Account</h1>
+            <p class="auth-subtitle">
+              Join PremiumShop for the best shopping experience
+            </p>
+
+            <form
+              class="auth-form"
+              id="registerForm"
+              onsubmit="handleRegister(event)"
+            >
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="firstName">First Name</label>
+                  <div class="input-with-icon">
+                    <i class="fas fa-user"></i>
+                    <input
+                      type="text"
+                      id="firstName"
+                      placeholder="John"
+                      required
+                    />
+                  </div>
+                  <div class="error-message" id="firstName-error"></div>
+                </div>
+
+                <div class="form-group">
+                  <label for="lastName">Last Name</label>
+                  <div class="input-with-icon">
+                    <i class="fas fa-user"></i>
+                    <input
+                      type="text"
+                      id="lastName"
+                      placeholder="Doe"
+                      required
+                    />
+                  </div>
+                  <div class="error-message" id="lastName-error"></div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <div class="input-with-icon">
+                  <i class="fas fa-envelope"></i>
+                  <input
+                    type="email"
+                    id="email"
+                    placeholder="you@example.com"
+                    required
+                  />
+                </div>
+                <div class="error-message" id="email-error"></div>
+                <div class="success-message" id="email-success"></div>
+              </div>
+
+              <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <div class="input-with-icon">
+                  <i class="fas fa-phone"></i>
+                  <input
+                    type="tel"
+                    id="phone"
+                    placeholder="+1 (555) 123-4567"
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="password">Password</label>
+                <div class="input-with-icon">
+                  <i class="fas fa-lock"></i>
+                  <input
+                    type="password"
+                    id="password"
+                    placeholder="Create a password"
+                    required
+                    oninput="checkPasswordStrength(this.value)"
+                  />
+                </div>
+                <div class="password-strength">
+                  <div class="strength-meter">
+                    <div class="strength-fill" id="strength-fill"></div>
+                  </div>
+                  <div class="strength-text" id="strength-text">
+                    Password strength
+                  </div>
+                </div>
+                <div class="error-message" id="password-error"></div>
+              </div>
+
+              <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <div class="input-with-icon">
+                  <i class="fas fa-lock"></i>
+                  <input
+                    type="password"
+                    id="confirmPassword"
+                    placeholder="Confirm your password"
+                    required
+                  />
+                </div>
+                <div class="error-message" id="confirmPassword-error"></div>
+              </div>
+
+              <div class="terms-agreement">
+                <input type="checkbox" id="terms" required />
+                <label for="terms">
+                  I agree to the <a href="#">Terms of Service</a> and
+                  <a href="#">Privacy Policy</a>
+                </label>
+              </div>
+
+              <button type="submit" class="btn-register-submit">
+                <i class="fas fa-user-plus"></i> Create Account
+              </button>
+
+              <div class="social-login">
+                <p>Or sign up with</p>
+                <div class="social-buttons">
+                  <button
+                    type="button"
+                    class="social-btn google"
+                    onclick="socialRegister('google')"
+                  >
+                    <i class="fab fa-google"></i> Google
+                  </button>
+                  <button
+                    type="button"
+                    class="social-btn facebook"
+                    onclick="socialRegister('facebook')"
+                  >
+                    <i class="fab fa-facebook-f"></i> Facebook
+                  </button>
+                </div>
+              </div>
+
+              <div class="auth-switch">
+                Already have an account? <a href="login.html">Sign in</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <div class="logo">
+              <i class="fas fa-tools"></i>
+              <span>Premium<span class="highlight">Shop</span></span>
+            </div>
+            <p>
+              Your one-stop shop for premium tools, technology, clothing, and
+              footwear.
+            </p>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-facebook"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h3>Quick Links</h3>
+            <a href="index.html">Home</a>
+            <a href="products.html">All Products</a>
+            <a href="cart.html">Shopping Cart</a>
+            <a href="login.html">My Account</a>
+          </div>
+
+          <div class="footer-col">
+            <h3>Categories</h3>
+            <a href="category.html?cat=tools">Tools</a>
+            <a href="category.html?cat=technology">Technology</a>
+            <a href="category.html?cat=clothing">Clothing</a>
+            <a href="category.html?cat=shoes">Shoes</a>
+          </div>
+
+          <div class="footer-col">
+            <h3>Contact Info</h3>
+            <p>
+              <i class="fas fa-map-marker-alt"></i> 123 Premium Street, Tech
+              City
+            </p>
+            <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+            <p><i class="fas fa-envelope"></i> info@premiumshop.com</p>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; 2024 PremiumShop. All rights reserved.</p>
+          <div class="payment-methods">
+            <i class="fab fa-cc-visa"></i>
+            <i class="fab fa-cc-mastercard"></i>
+            <i class="fab fa-cc-amex"></i>
+            <i class="fab fa-cc-paypal"></i>
+            <i class="fas fa-money-bill-wave"></i>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+    <script>
+      // Register page specific functionality
+      function checkPasswordStrength(password) {
+        const strengthFill = document.getElementById("strength-fill");
+        const strengthText = document.getElementById("strength-text");
+
+        let strength = 0;
+        let color = "#ef4444"; // red
+        let text = "Weak";
+
+        // Check password length
+        if (password.length >= 8) strength += 25;
+        if (password.length >= 12) strength += 15;
+
+        // Check for lowercase letters
+        if (/[a-z]/.test(password)) strength += 15;
+
+        // Check for uppercase letters
+        if (/[A-Z]/.test(password)) strength += 15;
+
+        // Check for numbers
+        if (/[0-9]/.test(password)) strength += 15;
+
+        // Check for special characters
+        if (/[^A-Za-z0-9]/.test(password)) strength += 15;
+
+        // Determine strength level
+        if (strength >= 75) {
+          color = "#10b981"; // green
+          text = "Strong";
+        } else if (strength >= 50) {
+          color = "#f59e0b"; // orange
+          text = "Medium";
+        }
+
+        strengthFill.style.width = `${strength}%`;
+        strengthFill.style.backgroundColor = color;
+        strengthText.textContent = `Password strength: ${text}`;
+        strengthText.style.color = color;
+      }
+
+      function handleRegister(event) {
+        event.preventDefault();
+
+        const firstName = document.getElementById("firstName").value;
+        const lastName = document.getElementById("lastName").value;
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+        const confirmPassword =
+          document.getElementById("confirmPassword").value;
+        const terms = document.getElementById("terms").checked;
+
+        // Reset error messages
+        document.querySelectorAll(".error-message").forEach((el) => {
+          el.style.display = "none";
+        });
+
+        let isValid = true;
+
+        // Validate first name
+        if (firstName.length < 2) {
+          document.getElementById("firstName-error").textContent =
+            "First name must be at least 2 characters";
+          document.getElementById("firstName-error").style.display = "block";
+          isValid = false;
+        }
+
+        // Validate last name
+        if (lastName.length < 2) {
+          document.getElementById("lastName-error").textContent =
+            "Last name must be at least 2 characters";
+          document.getElementById("lastName-error").style.display = "block";
+          isValid = false;
+        }
+
+        // Validate email
+        if (!validateEmail(email)) {
+          document.getElementById("email-error").textContent =
+            "Please enter a valid email address";
+          document.getElementById("email-error").style.display = "block";
+          isValid = false;
+        }
+
+        // Validate password
+        if (password.length < 8) {
+          document.getElementById("password-error").textContent =
+            "Password must be at least 8 characters";
+          document.getElementById("password-error").style.display = "block";
+          isValid = false;
+        }
+
+        // Validate password confirmation
+        if (password !== confirmPassword) {
+          document.getElementById("confirmPassword-error").textContent =
+            "Passwords do not match";
+          document.getElementById("confirmPassword-error").style.display =
+            "block";
+          isValid = false;
+        }
+
+        // Validate terms agreement
+        if (!terms) {
+          alert("Please agree to the Terms of Service and Privacy Policy");
+          return false;
+        }
+
+        if (!isValid) return;
+
+        // Check if email is already registered (simulate)
+        const registeredUsers =
+          JSON.parse(localStorage.getItem("registeredUsers")) || [];
+        const isEmailRegistered = registeredUsers.some(
+          (user) => user.email === email
+        );
+
+        if (isEmailRegistered) {
+          document.getElementById("email-error").textContent =
+            "This email is already registered";
+          document.getElementById("email-error").style.display = "block";
+          return;
+        }
+
+        // Simulate registration process
+        const button = event.target.querySelector('button[type="submit"]');
+        const originalText = button.innerHTML;
+
+        button.innerHTML =
+          '<i class="fas fa-spinner fa-spin"></i> Creating Account...';
+        button.disabled = true;
+
+        // Simulate API call
+        setTimeout(() => {
+          // Save user to "database" (localStorage)
+          const newUser = {
+            firstName,
+            lastName,
+            email,
+            password: btoa(password), // Simple encoding (not secure for production)
+            phone: document.getElementById("phone").value || "",
+            createdAt: new Date().toISOString(),
+          };
+
+          registeredUsers.push(newUser);
+          localStorage.setItem(
+            "registeredUsers",
+            JSON.stringify(registeredUsers)
+          );
+
+          // Auto-login the user
+          localStorage.setItem("userLoggedIn", "true");
+          localStorage.setItem("userEmail", email);
+          localStorage.setItem("userName", `${firstName} ${lastName}`);
+
+          // Show success message
+          showRegistrationSuccess(`${firstName} ${lastName}`);
+
+          // Redirect after delay
+          setTimeout(() => {
+            window.location.href = "index.html";
+          }, 3000);
+        }, 2000);
+      }
+
+      function validateEmail(email) {
+        const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return re.test(email);
+      }
+
+      function socialRegister(provider) {
+        // Simulate social registration
+        const button = document.querySelector(`.social-btn.${provider}`);
+        const originalText = button.innerHTML;
+
+        button.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Connecting...`;
+
+        setTimeout(() => {
+          // Generate random user info for demo
+          const demoUsers = [
+            {
+              firstName: "John",
+              lastName: "Smith",
+              email: "john.smith@example.com",
+            },
+            {
+              firstName: "Sarah",
+              lastName: "Johnson",
+              email: "sarah.j@example.com",
+            },
+            {
+              firstName: "Mike",
+              lastName: "Williams",
+              email: "mike.w@example.com",
+            },
+            {
+              firstName: "Emma",
+              lastName: "Brown",
+              email: "emma.b@example.com",
+            },
+          ];
+
+          const randomUser =
+            demoUsers[Math.floor(Math.random() * demoUsers.length)];
+
+          localStorage.setItem("userLoggedIn", "true");
+          localStorage.setItem("userEmail", randomUser.email);
+          localStorage.setItem(
+            "userName",
+            `${randomUser.firstName} ${randomUser.lastName}`
+          );
+          localStorage.setItem("userProvider", provider);
+
+          showRegistrationSuccess(
+            `${randomUser.firstName} ${randomUser.lastName}`
+          );
+
+          setTimeout(() => {
+            window.location.href = "index.html";
+          }, 3000);
+        }, 1500);
+      }
+
+      function showRegistrationSuccess(userName) {
+        // Create success overlay
+        const successOverlay = document.createElement("div");
+        successOverlay.className = "registration-success-overlay";
+        successOverlay.innerHTML = `
+                <div class="success-content">
+                    <div class="success-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h2>Welcome, ${userName}!</h2>
+                    <p>Your account has been created successfully</p>
+                    <div class="success-features">
+                        <div class="feature">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span>Start Shopping</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-gift"></i>
+                            <span>Welcome Bonus: $10 off</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-shipping-fast"></i>
+                            <span>Free Shipping</span>
+                        </div>
+                    </div>
+                    <div class="loading-bar">
+                        <div class="loading-progress"></div>
+                    </div>
+                    <p class="redirect-text">Redirecting to homepage...</p>
+                </div>
+            `;
+
+        // Add styles
+        const style = document.createElement("style");
+        style.textContent = `
+                .registration-success-overlay {
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    right: 0;
+                    bottom: 0;
+                    background-color: rgba(0, 0, 0, 0.9);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    z-index: 9999;
+                    animation: fadeIn 0.3s ease;
+                }
+                
+                .success-content {
+                    background-color: var(--surface-color);
+                    padding: 50px 40px;
+                    border-radius: 20px;
+                    text-align: center;
+                    max-width: 500px;
+                    width: 90%;
+                    animation: slideUp 0.5s ease;
+                }
+                
+                .success-icon {
+                    font-size: 4rem;
+                    color: #10b981;
+                    margin-bottom: 20px;
+                }
+                
+                .success-content h2 {
+                    margin-bottom: 10px;
+                    color: var(--text-primary);
+                }
+                
+                .success-content > p {
+                    color: var(--text-secondary);
+                    margin-bottom: 30px;
+                }
+                
+                .success-features {
+                    display: grid;
+                    grid-template-columns: repeat(3, 1fr);
+                    gap: 15px;
+                    margin: 30px 0;
+                }
+                
+                .feature {
+                    background: var(--background-color);
+                    padding: 15px 10px;
+                    border-radius: 10px;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    gap: 10px;
+                }
+                
+                .feature i {
+                    font-size: 1.5rem;
+                    color: var(--primary-color);
+                }
+                
+                .feature span {
+                    font-size: 0.8rem;
+                    color: var(--text-secondary);
+                }
+                
+                .loading-bar {
+                    width: 100%;
+                    height: 4px;
+                    background-color: var(--border-color);
+                    border-radius: 2px;
+                    overflow: hidden;
+                    margin: 20px 0;
+                }
+                
+                .loading-progress {
+                    height: 100%;
+                    background-color: var(--primary-color);
+                    animation: loading 3s linear;
+                }
+                
+                .redirect-text {
+                    font-size: 0.9rem;
+                    color: var(--text-secondary);
+                    margin-top: 10px;
+                }
+                
+                @keyframes fadeIn {
+                    from { opacity: 0; }
+                    to { opacity: 1; }
+                }
+                
+                @keyframes slideUp {
+                    from {
+                        transform: translateY(30px);
+                        opacity: 0;
+                    }
+                    to {
+                        transform: translateY(0);
+                        opacity: 1;
+                    }
+                }
+                
+                @keyframes loading {
+                    from { width: 0%; }
+                    to { width: 100%; }
+                }
+                
+                @media (max-width: 576px) {
+                    .success-features {
+                        grid-template-columns: 1fr;
+                    }
+                    
+                    .feature {
+                        flex-direction: row;
+                        justify-content: center;
+                    }
+                }
+            `;
+
+        document.head.appendChild(style);
+        document.body.appendChild(successOverlay);
+      }
+
+      // Check if user is already logged in
+      document.addEventListener("DOMContentLoaded", () => {
+        if (localStorage.getItem("userLoggedIn") === "true") {
+          // User is already logged in, redirect to home
+          window.location.href = "index.html";
+        }
+      });
+    </script>
+  </body>
+</html>

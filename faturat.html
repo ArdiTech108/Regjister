@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="sq">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Faturat | Sistemi i Avancuar i Kontabilitetit</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Sidebar (same as index.html) -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <a href="index.html" class="logo">
+            <div class="logo-icon">
+              <i class="fas fa-chart-line"></i>
+            </div>
+            <div class="logo-text">
+              <span>FinancPro</span>
+              <span>SISTEM KONTABEL</span>
+            </div>
+          </a>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="index.html" class="nav-item">
+            <i class="fas fa-tachometer-alt nav-icon"></i>
+            <span class="nav-text">Dashboard</span>
+          </a>
+          <a href="regjistrimi.html" class="nav-item">
+            <i class="fas fa-file-invoice-dollar nav-icon"></i>
+            <span class="nav-text">Regjistro Faturë</span>
+            <span class="nav-badge" id="pendingCount">0</span>
+          </a>
+          <a href="faturat.html" class="nav-item active">
+            <i class="fas fa-list-alt nav-icon"></i>
+            <span class="nav-text">Të Gjitha Faturat</span>
+            <span class="nav-badge" id="totalCount">0</span>
+          </a>
+          <!-- Other nav items -->
+        </nav>
+
+        <div class="sidebar-footer">
+          <p>© 2023 FinancPro<br />Version 2.0</p>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Header -->
+        <header class="header">
+          <div class="header-left">
+            <button class="menu-toggle" id="menuToggle">
+              <i class="fas fa-bars"></i>
+            </button>
+            <h1>Menaxhimi i Faturave</h1>
+          </div>
+
+          <div class="header-right">
+            <div class="search-container">
+              <i class="fas fa-search search-icon"></i>
+              <input
+                type="text"
+                class="search-input"
+                placeholder="Kërko faturat..."
+              />
+            </div>
+
+            <div class="notification">
+              <button class="notification-btn">
+                <i class="fas fa-bell"></i>
+              </button>
+              <span class="notification-badge">3</span>
+            </div>
+
+            <div class="user-menu" id="userMenu">
+              <div class="user-avatar">AP</div>
+              <div class="user-info">
+                <span class="user-name">Admin Personi</span>
+                <span class="user-role">Administrator</span>
+              </div>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+          </div>
+        </header>
+
+        <!-- Page Content -->
+        <div class="page-content">
+          <!-- Page Header -->
+          <div class="page-header">
+            <h1 class="page-title">Të Gjitha Faturat</h1>
+            <p class="page-subtitle">
+              Menaxhoni dhe monitoroni të gjitha faturat në një vend
+            </p>
+          </div>
+
+          <!-- Alert Container -->
+          <div id="alertContainer" class="toast-container"></div>
+
+          <!-- Advanced Table Card -->
+          <div class="advanced-card">
+            <div class="table-header">
+              <div>
+                <h2
+                  style="
+                    font-size: 1.25rem;
+                    font-weight: 600;
+                    color: var(--gray-900);
+                  "
+                >
+                  Lista e Faturave
+                </h2>
+                <p
+                  style="
+                    font-size: 0.875rem;
+                    color: var(--gray-600);
+                    margin-top: 0.25rem;
+                  "
+                >
+                  Gjithsej: <span id="invoiceCount">0</span> faturat
+                </p>
+              </div>
+
+              <div class="table-tools">
+                <div class="table-controls">
+                  <a href="regjistrimi.html" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Faturë e Re
+                  </a>
+                  <button class="btn" id="filterToggle">
+                    <i class="fas fa-filter"></i> Filtro
+                  </button>
+                  <button class="btn" id="exportBtn">
+                    <i class="fas fa-download"></i> Eksporto
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Filters Panel -->
+            <div
+              id="filtersPanel"
+              style="
+                display: none;
+                padding: 1.5rem;
+                border-top: 1px solid var(--gray-200);
+                background: var(--gray-100);
+              "
+            >
+              <div
+                style="
+                  display: grid;
+                  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                  gap: 1rem;
+                  margin-bottom: 1rem;
+                "
+              >
+                <div>
+                  <label class="form-label">Statusi</label>
+                  <select class="form-control-advanced" id="filterStatus">
+                    <option value="">Të gjitha</option>
+                    <option value="paid">E paguar</option>
+                    <option value="pending">Në pritje</option>
+                    <option value="overdue">E vonuar</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="form-label">Nga data</label>
+                  <input
+                    type="date"
+                    class="form-control-advanced"
+                    id="filterDateFrom"
+                  />
+                </div>
+                <div>
+                  <label class="form-label">Deri në datë</label>
+                  <input
+                    type="date"
+                    class="form-control-advanced"
+                    id="filterDateTo"
+                  />
+                </div>
+                <div>
+                  <label class="form-label">Shuma minimale</label>
+                  <input
+                    type="number"
+                    class="form-control-advanced"
+                    id="filterAmountMin"
+                    placeholder="0.00"
+                  />
+                </div>
+                <div>
+                  <label class="form-label">Shuma maksimale</label>
+                  <input
+                    type="number"
+                    class="form-control-advanced"
+                    id="filterAmountMax"
+                    placeholder="10000.00"
+                  />
+                </div>
+              </div>
+              <div style="display: flex; gap: 1rem">
+                <button class="btn btn-primary" id="applyFilters">
+                  <i class="fas fa-check"></i> Apliko Filtra
+                </button>
+                <button class="btn" id="clearFilters">
+                  <i class="fas fa-times"></i> Pastro Filtra
+                </button>
+              </div>
+            </div>
+
+            <!-- Table Container -->
+            <div class="table-container">
+              <table class="table" id="invoicesTable">
+                <thead>
+                  <tr>
+                    <th>
+                      <input type="checkbox" id="selectAll" />
+                    </th>
+                    <th>ID Fature</th>
+                    <th>Klienti</th>
+                    <th>Data</th>
+                    <th>Shuma</th>
+                    <th>Statusi</th>
+                    <th>Veprimet</th>
+                  </tr>
+                </thead>
+                <tbody id="invoicesTableBody">
+                  <!-- Data will be loaded by JavaScript -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- No Data Message -->
+            <div
+              id="noDataMessage"
+              style="display: none; text-align: center; padding: 3rem"
+            >
+              <i
+                class="fas fa-file-invoice"
+                style="
+                  font-size: 3rem;
+                  color: var(--gray-400);
+                  margin-bottom: 1rem;
+                "
+              ></i>
+              <h3 style="color: var(--gray-600); margin-bottom: 0.5rem">
+                Nuk ka faturat
+              </h3>
+              <p style="color: var(--gray-500); margin-bottom: 1.5rem">
+                Shtoni faturën tuaj të parë për të filluar
+              </p>
+              <a href="regjistrimi.html" class="btn btn-primary">
+                <i class="fas fa-plus"></i> Shto Faturën e Parë
+              </a>
+            </div>
+
+            <!-- Table Footer -->
+            <div class="card-footer">
+              <div class="pagination">
+                <div class="pagination-info">
+                  Duke shfaqur <span id="startIndex">1</span>-<span
+                    id="endIndex"
+                    >10</span
+                  >
+                  nga <span id="totalItems">0</span>
+                </div>
+                <div class="pagination-controls">
+                  <button class="btn btn-sm" id="prevPage" disabled>
+                    <i class="fas fa-chevron-left"></i> Paraardhës
+                  </button>
+                  <button class="btn btn-sm" id="nextPage" disabled>
+                    Pasardhës <i class="fas fa-chevron-right"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bulk Actions Card -->
+          <div class="advanced-card" id="bulkActions" style="display: none">
+            <div class="card-body">
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                "
+              >
+                <div>
+                  <strong id="selectedCount">0</strong> faturat të zgjedhura
+                </div>
+                <div style="display: flex; gap: 0.5rem">
+                  <button class="btn" id="markAsPaid">
+                    <i class="fas fa-check-circle"></i> Shëno si të paguara
+                  </button>
+                  <button class="btn btn-danger" id="deleteSelected">
+                    <i class="fas fa-trash"></i> Fshi të zgjedhurat
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Export Modal -->
+    <div id="exportModal" class="modal-overlay" style="display: none">
+      <div class="modal">
+        <div class="modal-header">
+          <h2 class="modal-title">Eksporto të Dhënat</h2>
+          <button class="modal-close" id="closeExportModal">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div style="margin-bottom: 1.5rem">
+            <label class="form-label">Zgjidhni formatin e eksportit</label>
+            <div style="display: flex; gap: 1rem; margin-top: 0.5rem">
+              <label style="flex: 1; cursor: pointer">
+                <input
+                  type="radio"
+                  name="exportFormat"
+                  value="json"
+                  checked
+                  style="margin-right: 0.5rem"
+                />
+                <div
+                  style="
+                    padding: 1rem;
+                    border: 2px solid var(--gray-300);
+                    border-radius: var(--border-radius);
+                    text-align: center;
+                  "
+                >
+                  <i
+                    class="fas fa-file-code"
+                    style="
+                      font-size: 2rem;
+                      color: var(--primary-color);
+                      margin-bottom: 0.5rem;
+                    "
+                  ></i>
+                  <div style="font-weight: 600">JSON</div>
+                  <div style="font-size: 0.875rem; color: var(--gray-600)">
+                    Për përdorim teknik
+                  </div>
+                </div>
+              </label>
+              <label style="flex: 1; cursor: pointer">
+                <input
+                  type="radio"
+                  name="exportFormat"
+                  value="csv"
+                  style="margin-right: 0.5rem"
+                />
+                <div
+                  style="
+                    padding: 1rem;
+                    border: 2px solid var(--gray-300);
+                    border-radius: var(--border-radius);
+                    text-align: center;
+                  "
+                >
+                  <i
+                    class="fas fa-file-csv"
+                    style="
+                      font-size: 2rem;
+                      color: var(--success-color);
+                      margin-bottom: 0.5rem;
+                    "
+                  ></i>
+                  <div style="font-weight: 600">CSV</div>
+                  <div style="font-size: 0.875rem; color: var(--gray-600)">
+                    Për Excel/Spreadsheet
+                  </div>
+                </div>
+              </label>
+              <label style="flex: 1; cursor: pointer">
+                <input
+                  type="radio"
+                  name="exportFormat"
+                  value="pdf"
+                  style="margin-right: 0.5rem"
+                />
+                <div
+                  style="
+                    padding: 1rem;
+                    border: 2px solid var(--gray-300);
+                    border-radius: var(--border-radius);
+                    text-align: center;
+                  "
+                >
+                  <i
+                    class="fas fa-file-pdf"
+                    style="
+                      font-size: 2rem;
+                      color: var(--danger-color);
+                      margin-bottom: 0.5rem;
+                    "
+                  ></i>
+                  <div style="font-weight: 600">PDF</div>
+                  <div style="font-size: 0.875rem; color: var(--gray-600)">
+                    Për printim/arkiv
+                  </div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label class="form-label">Opsione shtesë</label>
+            <div
+              style="
+                display: flex;
+                flex-direction: column;
+                gap: 0.75rem;
+                margin-top: 0.5rem;
+              "
+            >
+              <label style="display: flex; align-items: center; gap: 0.5rem">
+                <input type="checkbox" id="includeAllFields" checked />
+                <span>Përfshi të gjitha fushat</span>
+              </label>
+              <label style="display: flex; align-items: center; gap: 0.5rem">
+                <input type="checkbox" id="filteredOnly" />
+                <span>Eksporto vetëm të filtruarat</span>
+              </label>
+              <label style="display: flex; align-items: center; gap: 0.5rem">
+                <input type="checkbox" id="selectedOnly" />
+                <span>Eksporto vetëm të zgjedhurat</span>
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" id="cancelExport">Anulo</button>
+          <button class="btn btn-primary" id="confirmExport">
+            <i class="fas fa-download"></i> Eksporto
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="faturat.js"></script>
+  </body>
+</html>

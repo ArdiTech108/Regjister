@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="sq">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Regjistro Faturë | Sistemi i Avancuar i Kontabilitetit</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Sidebar (same as index.html) -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <a href="index.html" class="logo">
+            <div class="logo-icon">
+              <i class="fas fa-chart-line"></i>
+            </div>
+            <div class="logo-text">
+              <span>FinancPro</span>
+              <span>SISTEM KONTABEL</span>
+            </div>
+          </a>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="index.html" class="nav-item">
+            <i class="fas fa-tachometer-alt nav-icon"></i>
+            <span class="nav-text">Dashboard</span>
+          </a>
+          <a href="regjistrimi.html" class="nav-item active">
+            <i class="fas fa-file-invoice-dollar nav-icon"></i>
+            <span class="nav-text">Regjistro Faturë</span>
+            <span class="nav-badge" id="pendingCount">0</span>
+          </a>
+          <a href="faturat.html" class="nav-item">
+            <i class="fas fa-list-alt nav-icon"></i>
+            <span class="nav-text">Të Gjitha Faturat</span>
+            <span class="nav-badge" id="totalCount">0</span>
+          </a>
+          <!-- Other nav items -->
+        </nav>
+
+        <div class="sidebar-footer">
+          <p>© 2023 FinancPro<br />Version 2.0</p>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Header -->
+        <header class="header">
+          <div class="header-left">
+            <button class="menu-toggle" id="menuToggle">
+              <i class="fas fa-bars"></i>
+            </button>
+            <h1>Regjistro Faturë të Re</h1>
+          </div>
+
+          <div class="header-right">
+            <div class="search-container">
+              <i class="fas fa-search search-icon"></i>
+              <input type="text" class="search-input" placeholder="Kërko..." />
+            </div>
+
+            <div class="notification">
+              <button class="notification-btn">
+                <i class="fas fa-bell"></i>
+              </button>
+              <span class="notification-badge">3</span>
+            </div>
+
+            <div class="user-menu" id="userMenu">
+              <div class="user-avatar">AP</div>
+              <div class="user-info">
+                <span class="user-name">Admin Personi</span>
+                <span class="user-role">Administrator</span>
+              </div>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+          </div>
+        </header>
+
+        <!-- Page Content -->
+        <div class="page-content">
+          <!-- Page Header -->
+          <div class="page-header">
+            <h1 class="page-title">Krijo Faturë të Re</h1>
+            <p class="page-subtitle">
+              Plotësoni informacionet e faturës më poshtë
+            </p>
+          </div>
+
+          <!-- Alert Container -->
+          <div id="alertContainer" class="toast-container"></div>
+
+          <!-- Invoice Form -->
+          <div class="advanced-card">
+            <div class="card-header">
+              <h2 class="card-title">
+                <i class="fas fa-edit"></i>
+                Informacione të Faturës
+              </h2>
+              <div class="card-actions">
+                <button class="btn" id="saveDraft">
+                  <i class="fas fa-save"></i> Ruaj Skicë
+                </button>
+              </div>
+            </div>
+
+            <form id="invoiceForm" class="form-advanced">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="clientName" class="form-label"
+                    >Emri i Klientit *</label
+                  >
+                  <div style="position: relative">
+                    <input
+                      type="text"
+                      id="clientName"
+                      class="form-control-advanced"
+                      required
+                      placeholder="Shkruani emrin e klientit"
+                    />
+                    <div
+                      id="clientSuggestions"
+                      class="suggestions-dropdown"
+                      style="display: none"
+                    ></div>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="invoiceAmount" class="form-label"
+                    >Shuma (€) *</label
+                  >
+                  <input
+                    type="number"
+                    id="invoiceAmount"
+                    class="form-control-advanced"
+                    required
+                    min="0"
+                    step="0.01"
+                    placeholder="0.00"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="invoiceDate" class="form-label"
+                    >Data e Faturës *</label
+                  >
+                  <input
+                    type="date"
+                    id="invoiceDate"
+                    class="form-control-advanced"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="dueDate" class="form-label"
+                    >Data e Skadimit</label
+                  >
+                  <input
+                    type="date"
+                    id="dueDate"
+                    class="form-control-advanced"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="invoiceStatus" class="form-label"
+                    >Statusi *</label
+                  >
+                  <select
+                    id="invoiceStatus"
+                    class="form-control-advanced"
+                    required
+                  >
+                    <option value="">Zgjidhni statusin</option>
+                    <option value="pending" selected>Në pritje</option>
+                    <option value="paid">E paguar</option>
+                    <option value="overdue">E vonuar</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="category" class="form-label">Kategoria</label>
+                  <select id="category" class="form-control-advanced">
+                    <option value="">Zgjidhni kategorinë</option>
+                    <option value="technology">Teknologji</option>
+                    <option value="marketing">Marketing</option>
+                    <option value="consulting">Konsulencë</option>
+                    <option value="design">Dizajn</option>
+                    <option value="services">Shërbime</option>
+                    <option value="products">Produkte</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="invoiceDescription" class="form-label"
+                  >Përshkrimi</label
+                >
+                <textarea
+                  id="invoiceDescription"
+                  class="form-control-advanced"
+                  rows="4"
+                  placeholder="Përshkrimi i hollësishëm i faturës..."
+                ></textarea>
+              </div>
+
+              <!-- Line Items Section -->
+              <div class="form-group">
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    margin-bottom: 1rem;
+                  "
+                >
+                  <label class="form-label">Artikujt e Faturës</label>
+                  <button type="button" class="btn btn-sm" id="addLineItem">
+                    <i class="fas fa-plus"></i> Shto Artikull
+                  </button>
+                </div>
+                <div id="lineItemsContainer">
+                  <div
+                    class="line-item"
+                    style="
+                      display: grid;
+                      grid-template-columns: 2fr 1fr 1fr 1fr auto;
+                      gap: 1rem;
+                      margin-bottom: 1rem;
+                      padding: 1rem;
+                      background: var(--gray-100);
+                      border-radius: var(--border-radius);
+                    "
+                  >
+                    <div>
+                      <input
+                        type="text"
+                        class="form-control-advanced"
+                        placeholder="Përshkrimi"
+                        value="Zhvillim software"
+                      />
+                    </div>
+                    <div>
+                      <input
+                        type="number"
+                        class="form-control-advanced"
+                        placeholder="Sasia"
+                        value="1"
+                        min="0"
+                        step="1"
+                      />
+                    </div>
+                    <div>
+                      <input
+                        type="number"
+                        class="form-control-advanced"
+                        placeholder="Çmimi"
+                        value="2500"
+                        min="0"
+                        step="0.01"
+                      />
+                    </div>
+                    <div>
+                      <input
+                        type="text"
+                        class="form-control-advanced"
+                        placeholder="2500.00"
+                        readonly
+                      />
+                    </div>
+                    <div>
+                      <button
+                        type="button"
+                        class="btn btn-danger btn-sm remove-line-item"
+                      >
+                        <i class="fas fa-trash"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  style="
+                    text-align: right;
+                    margin-top: 1rem;
+                    padding-top: 1rem;
+                    border-top: 1px solid var(--gray-200);
+                  "
+                >
+                  <div
+                    style="display: flex; justify-content: flex-end; gap: 2rem"
+                  >
+                    <div style="text-align: right">
+                      <div style="color: var(--gray-600); font-size: 0.875rem">
+                        Nëntotali
+                      </div>
+                      <div
+                        id="subtotal"
+                        style="font-weight: 600; font-size: 1.25rem"
+                      >
+                        0.00€
+                      </div>
+                    </div>
+                    <div style="text-align: right">
+                      <div style="color: var(--gray-600); font-size: 0.875rem">
+                        TVSH (20%)
+                      </div>
+                      <div
+                        id="tax"
+                        style="font-weight: 600; font-size: 1.25rem"
+                      >
+                        0.00€
+                      </div>
+                    </div>
+                    <div style="text-align: right">
+                      <div style="color: var(--gray-600); font-size: 0.875rem">
+                        Totali
+                      </div>
+                      <div
+                        id="total"
+                        style="
+                          font-weight: 700;
+                          font-size: 1.5rem;
+                          color: var(--primary-color);
+                        "
+                      >
+                        0.00€
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Notes Section -->
+              <div class="form-group">
+                <label for="notes" class="form-label">Shënime shtesë</label>
+                <textarea
+                  id="notes"
+                  class="form-control-advanced"
+                  rows="3"
+                  placeholder="Shënime shtesë për faturën..."
+                ></textarea>
+              </div>
+
+              <!-- Form Actions -->
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                  <i class="fas fa-check"></i> Ruaj Faturën
+                </button>
+                <button type="button" id="resetForm" class="btn">
+                  <i class="fas fa-redo"></i> Pastro Formën
+                </button>
+                <a href="faturat.html" class="btn">
+                  <i class="fas fa-times"></i> Anulo
+                </a>
+              </div>
+            </form>
+          </div>
+
+          <!-- Preview Card -->
+          <div class="advanced-card">
+            <div class="card-header">
+              <h2 class="card-title">
+                <i class="fas fa-eye"></i>
+                Parashikimi i Faturës
+              </h2>
+            </div>
+            <div class="card-body">
+              <div
+                id="invoicePreview"
+                style="
+                  background: white;
+                  padding: 2rem;
+                  border-radius: var(--border-radius);
+                  border: 1px solid var(--gray-200);
+                "
+              >
+                <div style="text-align: center; margin-bottom: 2rem">
+                  <h3 style="color: var(--primary-color)">PARASHIKIM FATURË</h3>
+                  <div style="color: var(--gray-600)">
+                    ID: <span id="previewId">AUTO-GENERATED</span>
+                  </div>
+                </div>
+                <div
+                  style="
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    gap: 2rem;
+                    margin-bottom: 2rem;
+                  "
+                >
+                  <div>
+                    <h4 style="color: var(--gray-700); margin-bottom: 0.5rem">
+                      Nga:
+                    </h4>
+                    <div>FinancPro Inc.</div>
+                    <div>Rruga e Kontabilitetit, Nr. 123</div>
+                    <div>Tiranë, Shqipëri</div>
+                    <div>info@financpro.com</div>
+                  </div>
+                  <div>
+                    <h4 style="color: var(--gray-700); margin-bottom: 0.5rem">
+                      Për:
+                    </h4>
+                    <div id="previewClient">[Emri i Klientit]</div>
+                    <div id="previewDate">[Data]</div>
+                    <div id="previewStatus">[Statusi]</div>
+                  </div>
+                </div>
+                <div style="margin-bottom: 2rem">
+                  <table style="width: 100%; border-collapse: collapse">
+                    <thead>
+                      <tr style="background: var(--gray-100)">
+                        <th style="padding: 0.75rem; text-align: left">
+                          Përshkrimi
+                        </th>
+                        <th style="padding: 0.75rem; text-align: right">
+                          Sasia
+                        </th>
+                        <th style="padding: 0.75rem; text-align: right">
+                          Çmimi
+                        </th>
+                        <th style="padding: 0.75rem; text-align: right">
+                          Totali
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody id="previewLineItems">
+                      <tr>
+                        <td
+                          style="
+                            padding: 0.75rem;
+                            border-bottom: 1px solid var(--gray-200);
+                          "
+                          colspan="4"
+                          class="text-center"
+                        >
+                          Nuk ka artikuj
+                        </td>
+                      </tr>
+                    </tbody>
+                    <tfoot>
+                      <tr>
+                        <td
+                          colspan="3"
+                          style="
+                            padding: 0.75rem;
+                            text-align: right;
+                            font-weight: 600;
+                          "
+                        >
+                          Nëntotali:
+                        </td>
+                        <td
+                          style="padding: 0.75rem; text-align: right"
+                          id="previewSubtotal"
+                        >
+                          0.00€
+                        </td>
+                      </tr>
+                      <tr>
+                        <td
+                          colspan="3"
+                          style="
+                            padding: 0.75rem;
+                            text-align: right;
+                            font-weight: 600;
+                          "
+                        >
+                          TVSH (20%):
+                        </td>
+                        <td
+                          style="padding: 0.75rem; text-align: right"
+                          id="previewTax"
+                        >
+                          0.00€
+                        </td>
+                      </tr>
+                      <tr>
+                        <td
+                          colspan="3"
+                          style="
+                            padding: 0.75rem;
+                            text-align: right;
+                            font-weight: 700;
+                          "
+                        >
+                          TOTALI:
+                        </td>
+                        <td
+                          style="
+                            padding: 0.75rem;
+                            text-align: right;
+                            font-weight: 700;
+                            font-size: 1.1rem;
+                          "
+                          id="previewTotal"
+                        >
+                          0.00€
+                        </td>
+                      </tr>
+                    </tfoot>
+                  </table>
+                </div>
+                <div
+                  style="
+                    color: var(--gray-600);
+                    font-size: 0.875rem;
+                    text-align: center;
+                    padding-top: 2rem;
+                    border-top: 1px solid var(--gray-200);
+                  "
+                >
+                  Faleminderit për biznesin tuaj!
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="regjistrimi.js"></script>
+  </body>
+</html>
